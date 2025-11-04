@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-primary mb-3">Manage Tasks / Projects</h3>
+
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <select name="employee_name" class="form-select" required>
+      <option value="">Select Employee</option>
+      {% for e in employees %}
+      <option value="{{ e }}">{{ e }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3"><input type="text" name="task_title" class="form-control" placeholder="Task Title" required></div>
+  <div class="col-md-3"><input type="text" name="description" class="form-control" placeholder="Description" required></div>
+  <div class="col-md-2"><input type="date" name="due_date" class="form-control" required></div>
+  <div class="col-md-1"><button class="btn btn-success w-100">Add</button></div>
+</form>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-info">
+    <tr><th>ID</th><th>Employee</th><th>Title</th><th>Description</th><th>Due</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t[0] }}</td>
+      <td>{{ t[1] }}</td>
+      <td>{{ t[2] }}</td>
+      <td>{{ t[3] }}</td>
+      <td>{{ t[4] }}</td>
+      <td>{{ t[5] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

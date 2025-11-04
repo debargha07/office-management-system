@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-primary mb-3">Manage Salaries</h3>
+
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <select name="employee_name" class="form-select" required>
+      <option value="">Select Employee</option>
+      {% for e in employees %}
+      <option value="{{ e }}">{{ e }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><input type="text" name="month" class="form-control" placeholder="Month" required></div>
+  <div class="col-md-2"><input type="number" name="basic_pay" class="form-control" placeholder="Basic Pay" required></div>
+  <div class="col-md-2"><input type="number" name="hra" class="form-control" placeholder="HRA" required></div>
+  <div class="col-md-2"><input type="number" name="deductions" class="form-control" placeholder="Deductions" required></div>
+  <div class="col-md-1"><button class="btn btn-success w-100">Add</button></div>
+</form>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-primary">
+    <tr><th>ID</th><th>Employee</th><th>Month</th><th>Basic</th><th>HRA</th><th>Deductions</th><th>Net</th></tr>
+  </thead>
+  <tbody>
+    {% for s in salaries %}
+    <tr>
+      <td>{{ s[0] }}</td><td>{{ s[1] }}</td><td>{{ s[2] }}</td>
+      <td>{{ s[3] }}</td><td>{{ s[4] }}</td><td>{{ s[5] }}</td><td>{{ s[6] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

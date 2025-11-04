@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block content %}
+<h3 class="text-primary mb-3">Your Tasks / Projects</h3>
+<table class="table table-bordered">
+  <thead class="table-warning">
+    <tr><th>Title</th><th>Description</th><th>Due Date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tasks %}
+    <tr><td>{{ t[0] }}</td><td>{{ t[1] }}</td><td>{{ t[2] }}</td><td>{{ t[3] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

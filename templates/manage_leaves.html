@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-primary mb-3">Manage Leave Requests</h3>
+<table class="table table-bordered table-striped">
+  <thead class="table-warning">
+    <tr><th>ID</th><th>Employee</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for l in leaves %}
+    <tr>
+      <td>{{ l[0] }}</td>
+      <td>{{ l[1] }}</td>
+      <td>{{ l[2] }}</td>
+      <td>{{ l[3] }}</td>
+      <td>{{ l[4] }}</td>
+      <td>{{ l[5] }}</td>
+      <td>
+        <form method="POST" class="d-flex gap-1">
+          <input type="hidden" name="leave_id" value="{{ l[0] }}">
+          <button name="status" value="Approved" class="btn btn-success btn-sm">Approve</button>
+          <button name="status" value="Rejected" class="btn btn-danger btn-sm">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

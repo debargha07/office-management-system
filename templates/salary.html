@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block content %}
+<h3 class="text-primary mb-3">Salary Sheet – {{ username }}</h3>
+<table class="table table-bordered">
+  <thead class="table-primary">
+    <tr><th>Month</th><th>Basic Pay</th><th>HRA</th><th>Deductions</th><th>Net Pay</th></tr>
+  </thead>
+  <tbody>
+    {% for s in data %}
+    <tr>
+      <td>{{ s[0] }}</td><td>{{ s[1] }}</td><td>{{ s[2] }}</td><td>{{ s[3] }}</td><td>{{ s[4] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
